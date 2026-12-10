@@ -98,4 +98,11 @@ class GpuDetectionTest {
         assertEquals(0, GpuInfo.platformModel("sm7150"))
         assertEquals(0, GpuInfo.platformModel(" kona "))
     }
+
+    @Test fun knownMediaTekDimensitySocIdsIdentifyTheirMaliGeneration() {
+        assertEquals("Mali-G720 (by chip mt6899)", GpuInfo.maliOfSoc(listOf("mt6899")))
+        assertEquals("Mali-G720 (by chip mt6989)", GpuInfo.maliOfSoc(listOf("MT6989")))
+        assertEquals(Family.MALI_G720, GpuInfo.maliFamily("Mali-G720 (by chip mt6899)"))
+        assertEquals(Family.MALI_G720, GpuInfo.maliFamily("Mali-G720-Immortalis MC12"))
+    }
 }
